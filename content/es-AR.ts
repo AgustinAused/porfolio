@@ -20,13 +20,13 @@ export const name = `${profile.firstName} ${profile.lastName}`;
 export const projects = [
   {
     name: "propuesta.lat",
-    description: "Del pedido de un cliente a una propuesta comercial.",
+    description: "Una herramienta para convertir los requerimientos de un cliente en propuestas comerciales mediante inteligencia artificial.",
     url: "https://propuesta.lat/",
     destination: "Visitar el sitio",
   },
   {
     name: "LearnHub",
-    description: "Con un compañero armamos un sitio para contratar servicios.",
+    description: "Desarrollé junto a un compañero una plataforma para publicar, contratar y calificar servicios educativos.",
     url: "https://github.com/AgustinAused/LearnHub",
     destination: "Ver el código en GitHub",
   },
