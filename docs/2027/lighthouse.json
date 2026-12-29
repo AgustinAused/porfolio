@@ -1,0 +1,62 @@
+[
+  {
+    "url": "http://127.0.0.1:3278/",
+    "version": "12.8.2",
+    "date": "2026-12-29T18:16:55.191Z",
+    "mode": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 1879.42285,
+      "first-contentful-paint": 759.2819,
+      "total-blocking-time": 2,
+      "cumulative-layout-shift": 0,
+      "total-byte-weight": 162035
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3278/",
+    "version": "12.8.2",
+    "date": "2026-12-29T18:17:02.157Z",
+    "mode": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 2565.7909,
+      "first-contentful-paint": 757.6293000000001,
+      "total-blocking-time": 1,
+      "cumulative-layout-shift": 0,
+      "total-byte-weight": 162033
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3278/",
+    "version": "12.8.2",
+    "date": "2026-12-29T18:17:08.750Z",
+    "mode": "mobile",
+    "throttling": "simulate",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "largest-contentful-paint": 2006.5293000000001,
+      "first-contentful-paint": 756.5292999999999,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0,
+      "total-byte-weight": 162034
+    }
+  }
+]
