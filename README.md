@@ -1,145 +1,43 @@
-# 🚀 Portfolio Agustín Aused
+# Agustín Aused
 
-[![Deploy](https://github.com/AgustinAused/Porfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/AgustinAused/Porfolio/actions/workflows/deploy.yml)
+Sitio personal en español argentino para [agusaused.com](https://agusaused.com). La portada combina Instrument Serif y Geist con una firma SVG estática. Las dos A aluden a la misma letra en EBCDIC y ASCII.
 
-> Portafolio profesional moderno con enfoque emprendedor | Next.js + React + TypeScript
+[Escritorio](docs/2027/1440.png) · [Móvil](docs/2027/390.png) · [Mediciones locales de Lighthouse](docs/2027/lighthouse.json)
 
-🌐 **Ver sitio**: [agusaused.com](https://agusaused.com)
+## Desarrollo
 
-## 🎯 Características
+Usar Node 22 y npm para reproducir el entorno local. El workflow de GitHub Pages conserva Node 20.
 
-- ⚡ **Next.js 15** con App Router y exportación estática
-- 🎨 **Diseño moderno** con gradientes purple/pink
-- 🌟 **Efectos visuales** con partículas animadas
-- 🎭 **Animaciones fluidas** con Framer Motion
-- 📱 **100% Responsive** para todos los dispositivos
-- 🚀 **Deploy automático** con GitHub Actions
-- 🔍 **SEO optimizado** con metadatos completos
-
-## 📋 Secciones
-
-- **Hero**: Presentación como Software Engineer & Mainframe Specialist
-- **About**: Enfoque emprendedor y experiencia
-- **Experience**: Timeline con especialización en **CICS**
-- **Projects**: LearnHub, Finance API, Finance Dashboard
-- **Skills**: Frontend, Backend, Databases, Mainframe & Tools
-- **Contact**: Propuesta de valor y enlaces
-
-## 🛠️ Stack Tecnológico
-
-```
-Frontend:  Next.js 15, React 19, TypeScript
-Estilos:   Tailwind CSS
-Animaciones: Framer Motion
-Icons:     React Icons
-Deploy:    GitHub Pages + GitHub Actions
-```
-
-## � Desarrollo Local
-
-```bash
-# Instalar dependencias
-npm install
-
-# Ejecutar servidor de desarrollo
+```sh
+npm ci
 npm run dev
+```
 
-# Abrir http://localhost:3000
+Abrir [localhost:3000](http://localhost:3000). Para comprobar tipos y probar la exportación estática, detener el servidor de desarrollo y ejecutar lo siguiente.
 
-# Build para producción
+```sh
+npm run typecheck
 npm run build
+npm start
 ```
 
-## 🚀 Despliegue
+Next.js genera `out/` durante el build. `npm start` prepara copias comprimidas con Brotli para la vista previa local y sirve esa carpeta en el puerto 3000, salvo que se especifique otro mediante `PORT`. El alias `npm run export` también compila. Para actualizar la preview después de editar, volver a compilar y reiniciar el servidor.
 
-### 1️⃣ Configurar GitHub Pages (solo primera vez)
-1. Ve a [Settings > Pages](https://github.com/AgustinAused/Porfolio/settings/pages)
-2. En **Source** selecciona: **GitHub Actions**
-3. Guarda los cambios
+## Contenido
 
-### 2️⃣ Desplegar
+- [content/es-AR.ts](content/es-AR.ts) contiene la presentación, los estudios, los enlaces, los proyectos, el recorrido y las etiquetas. Para añadir una red, agregar un elemento a `profile.socials` con el nombre y la URL del perfil confirmado. Se usa también en `Person.sameAs`.
+- [app/page.tsx](app/page.tsx) establece el orden de las secciones. Los componentes en [components](components/) se renderizan al compilar. El sitio mantiene anclas para las secciones de la versión anterior.
+- [app/globals.css](app/globals.css) contiene la paleta, las fuentes y la retícula. [components/Signature.tsx](components/Signature.tsx) genera las curvas. El monograma se usa en la cabecera, el favicon y el ícono de Apple.
+- [app/layout.tsx](app/layout.tsx) define los metadatos, el JSON-LD y la integración previa con Plausible. Revisar también la [imagen social de 1200 × 630](public/og/agustin-aused.png) al cambiar la identidad. La URL base está en [lib/site.ts](lib/site.ts).
+- Las fuentes locales incluyen las licencias de [Instrument Serif](public/fonts/instrumentserif-OFL.txt) y de [Geist y Geist Mono](public/fonts/geist-OFL.txt). Instrument Serif está recortada para español e inglés. Geist Mono contiene las letras de los rótulos EBCDIC y ASCII, espacios y cifras. Ampliar ese subconjunto si se incorporan otros rótulos técnicos.
 
-**Opción A: Script Automatizado** (Recomendado)
-```powershell
-.\deploy.ps1 "Descripción de cambios"
-```
+Las futuras rutas de notas, laboratorio y actividad actual podrán agregarse como páginas de App Router cuando haya material para publicar. Incorporarlas entonces a [app/sitemap.ts](app/sitemap.ts).
 
-**Opción B: Manual**
-```bash
-git add .
-git commit -m "Update portfolio"
-git push origin main
-```
+## Publicación y reversión
 
-### 3️⃣ Verificar
-- **Actions**: https://github.com/AgustinAused/Porfolio/actions
-- **Sitio**: https://agusaused.com (disponible en 2-3 minutos)
+El [workflow](.github/workflows/deploy.yml) instala con `npm ci`, compila y publica `out/` en GitHub Pages. Conservar `public/CNAME` y `public/.nojekyll`.
 
-## 📁 Estructura del Proyecto
-
-```
-Porfolio/
-├── .github/workflows/    # CI/CD automático
-│   └── deploy.yml
-├── app/                  # Pages y layouts
-│   ├── page.tsx
-│   ├── layout.tsx
-│   └── globals.css
-├── components/           # Componentes React
-│   ├── Navbar.tsx
-│   ├── Hero.tsx
-│   ├── About.tsx
-│   ├── Experience.tsx
-│   ├── Projects.tsx
-│   ├── Skills.tsx
-│   ├── Contact.tsx
-│   └── ParticleBackground.tsx
-├── public/              # Assets estáticos
-│   ├── CNAME
-│   └── .nojekyll
-├── next.config.js       # Configuración Next.js
-├── package.json
-└── README.md
-```
-
-## 💡 Comandos Útiles
-
-```bash
-# Desarrollo
-npm run dev              # Servidor local
-npm run build            # Build producción
-npm start                # Servidor producción
-
-# Git
-git status               # Ver cambios
-git add .                # Agregar archivos
-git commit -m "msg"      # Commit
-git push origin main     # Deploy automático
-
-# Limpieza
-npm cache clean --force  # Limpiar caché
-rm -rf .next out         # Limpiar builds
-```
-
-## 🌐 URLs
-
-- **Sitio Web**: https://agusaused.com
-- **Repositorio**: https://github.com/AgustinAused/Porfolio
-- **Actions**: https://github.com/AgustinAused/Porfolio/actions
-
-## 📧 Contacto
-
-- **Email**: agus.aused@gmail.com
-- **LinkedIn**: [agustinaused](https://www.linkedin.com/in/agustinaused)
-- **GitHub**: [AgustinAused](https://github.com/AgustinAused)
-
-## 📄 Documentación
-
-- 📖 [DEPLOY-GUIDE.md](./DEPLOY-GUIDE.md) - Guía completa de despliegue
-- 📖 [PROYECTO-RESUMEN.md](./PROYECTO-RESUMEN.md) - Resumen del proyecto
-
----
-
-Desarrollado con ❤️ por **Agustín Aused**  
-Software Engineer & Mainframe Specialist
-
+1. Revisar los cambios de la rama de trabajo y la exportación local. Verificar enlaces, metadatos, contenido y capturas.
+2. Solo con autorización para publicar, integrar los cambios revisados en `main`. Un push con cambios en las rutas incluidas en el workflow inicia el despliegue. La ejecución manual también publica.
+3. Revisar el resultado de Actions y comprobar en el dominio la portada, los íconos, la imagen social, el sitemap y la respuesta efectiva de robots.txt.
+4. Para revertir una publicación, preparar una rama desde `main` y revertir el commit de integración con `git revert`. Para un merge de dos padres usar `git revert -m 1 <sha-del-merge>` tras verificar el primer padre. Validar la reversión y aprobarla antes de volver a publicar. La base original de este rediseño fue `201e9bb`.

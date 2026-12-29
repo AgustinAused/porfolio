@@ -7,9 +7,13 @@ on:
     paths:
       - 'app/**'
       - 'components/**'
+      - 'content/**'
+      - 'lib/**'
       - 'public/**'
       - '*.config.*'
       - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
       - '.github/workflows/deploy.yml'
   workflow_dispatch:
 
